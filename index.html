@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width,
+        initial-scale=1.0,
+        maximum-scale=1.0,
+        user-scalable=no">
+
+    <title>Tank Mobile Game</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- SCORE -->
+
+    <div id="scoreBox">
+
+        <img src="badge.png" alt="">
+
+        <span id="scoreText">0</span>
+
+    </div>
+
+    <!-- OVERLAY -->
+
+    <div class="overlay"></div>
+
+    <!-- GAME OVER -->
+
+    <div id="gameOver">
+
+        <h1>GAME OVER</h1>
+
+        <button onclick="location.reload()">
+            Restart
+        </button>
+
+    </div>
+
+    <!-- CANVAS -->
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- JOYSTICK -->
+
+    <div id="joystickArea">
+
+        <div id="joystickBase">
+
+            <div id="joystickStick"></div>
+
+        </div>
+
+    </div>
+
+    <!-- FIRE BUTTON -->
+
+    <button id="fireButton">🔥</button>
+
+    <script src="game.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    touch-action: none;
+
+    font-family: Arial, sans-serif;
+
+    background: url("bg.png") no-repeat center center;
+    background-size: cover;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+/* =========================
+   CANVAS
+========================= */
+
+canvas {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+
+    width: 100vw;
+    height: 100vh;
+}
+
+/* =========================
+   SCORE
+========================= */
+
+#scoreBox {
+    position: fixed;
+
+    top: 15px;
+    left: 15px;
+
+    z-index: 999;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    border-radius: 16px;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(6px);
+
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+#scoreBox img {
+    width: 30px;
+    height: 30px;
+
+    object-fit: contain;
+}
+
+/* =========================
+   GAME OVER
+========================= */
+
+#gameOver {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    gap: 20px;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    z-index: 99999;
+
+    color: white;
+}
+
+#gameOver h1 {
+    font-size: 56px;
+    letter-spacing: 2px;
+}
+
+#gameOver button {
+    padding: 14px 30px;
+
+    border: none;
+    border-radius: 14px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#gameOver button:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   JOYSTICK
+========================= */
+
+#joystickArea {
+    position: fixed;
+
+    left: 25px;
+    bottom: 25px;
+
+    width: 140px;
+    height: 140px;
+
+    z-index: 9999;
+
+    touch-action: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#joystickBase {
+    position: relative;
+
+    width: 140px;
+    height: 140px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 2px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        inset 0 0 20px rgba(255,255,255,0.08),
+        0 4px 20px rgba(0,0,0,0.25);
+}
+
+#joystickStick {
+    position: absolute;
+
+    width: 70px;
+    height: 70px;
+
+    left: 35px;
+    top: 35px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    border: 2px solid rgba(255,255,255,0.2);
+
+    backdrop-filter: blur(5px);
+
+    transition: transform 0.05s linear;
+}
+
+/* =========================
+   FIRE BUTTON
+========================= */
+
+#fireButton {
+    position: fixed;
+
+    right: 30px;
+    bottom: 30px;
+
+    width: 95px;
+    height: 95px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,120,120,0.95),
+            rgba(255,70,70,0.8)
+        );
+
+    color: white;
+
+    font-size: 38px;
+
+    z-index: 9999;
+
+    touch-action: none;
+
+    box-shadow:
+        0 6px 20px rgba(255,0,0,0.3);
+
+    transition: transform 0.1s;
+}
+
+#fireButton:active {
+    transform: scale(0.92);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    #scoreBox {
+        font-size: 18px;
+
+        padding: 10px 14px;
+    }
+
+    #scoreBox img {
+        width: 26px;
+        height: 26px;
+    }
+
+    #joystickArea {
+        width: 120px;
+        height: 120px;
+
+        left: 20px;
+        bottom: 20px;
+    }
+
+    #joystickBase {
+        width: 120px;
+        height: 120px;
+    }
+
+    #joystickStick {
+        width: 60px;
+        height: 60px;
+
+        left: 30px;
+        top: 30px;
+    }
+
+    #fireButton {
+        width: 85px;
+        height: 85px;
+
+        right: 20px;
+        bottom: 20px;
+
+        font-size: 30px;
+    }
+
+    #gameOver h1 {
+        font-size: 42px;
+    }
+
+}
+
+/* =========================
+   DESKTOP MODE
+========================= */
+
+@media (min-width: 769px) {
+
+    #joystickArea,
+    #fireButton {
+        display: none;
+    }
+
+}
